@@ -1,0 +1,16 @@
+.product-info {
+    .nnweb-properties--table {
+        width: 100%;
+        margin-bottom: 10px;
+
+        td.property--label {
+            font-weight: bold;
+            padding-right: 8px;
+            white-space: nowrap;
+        }
+
+        td.property--value {
+            width: 100%;
+        }
+    }
+}

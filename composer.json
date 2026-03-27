@@ -1,0 +1,26 @@
+{
+    "name": "netzhirsch/sw6-nnweb-show-properties-in-listing",
+    "description": "Shows product properties in the category listing view",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "version": "1.0.0",
+    "require": {
+        "shopware/core": "^6.6 || ^6.7"
+    },
+    "extra": {
+        "shopware-plugin-class": "Netzhirsch\\NnwebShowPropertiesInListing\\NnwebShowPropertiesInListing",
+        "label": {
+            "de-DE": "Eigenschaften in der Kategorie-Listenansicht anzeigen",
+            "en-GB": "Show Properties in Category Listing"
+        },
+        "description": {
+            "de-DE": "Dieses Plugin zeigt Produkt-Eigenschaften in der Kategorie-Listenansicht an.",
+            "en-GB": "This plugin shows product properties in the category listing view."
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Netzhirsch\\NnwebShowPropertiesInListing\\": "src/"
+        }
+    }
+}

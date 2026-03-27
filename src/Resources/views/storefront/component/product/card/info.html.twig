@@ -1,0 +1,40 @@
+{% sw_extends '@Storefront/storefront/component/product/card/info.html.twig' %}
+
+{% block component_product_box_info_description %}
+    {{ parent() }}
+
+    {% if product.properties is defined and product.properties is not empty %}
+        {% set propertiesByGroup = {} %}
+        {% for option in product.properties %}
+            {% if option.group is defined and option.group %}
+                {% set groupId = option.groupId %}
+                {% if propertiesByGroup[groupId] is not defined %}
+                    {% set propertiesByGroup = propertiesByGroup|merge({
+                        (groupId): {
+                            'name': option.group.translated.name,
+                            'options': [option.translated.name]
+                        }
+                    }) %}
+                {% else %}
+                    {% set updatedOptions = propertiesByGroup[groupId].options|merge([option.translated.name]) %}
+                    {% set propertiesByGroup = propertiesByGroup|merge({
+                        (groupId): propertiesByGroup[groupId]|merge({'options': updatedOptions})
+                    }) %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+
+        {% if propertiesByGroup is not empty %}
+            <table class="nnweb-properties--table">
+                <tbody>
+                    {% for groupId, group in propertiesByGroup %}
+                        <tr>
+                            <td class="property--label">{{ group.name }}</td>
+                            <td class="property--value">{{ group.options|join(', ') }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
+{% endblock %}
